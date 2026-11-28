@@ -1,0 +1,208 @@
+Input schema
+root
+ |-- transaction_id: string (nullable = true)
+ |-- product: string (nullable = true)
+ |-- category: string (nullable = true)
+ |-- location: string (nullable = true)
+ |-- quantity: string (nullable = true)
+ |-- unit_price: string (nullable = true)
+ |-- transaction_date: string (nullable = true)
+
+Typed schema
+root
+ |-- transaction_id: string (nullable = true)
+ |-- product: string (nullable = true)
+ |-- category: string (nullable = true)
+ |-- location: string (nullable = true)
+ |-- quantity: integer (nullable = true)
+ |-- unit_price: decimal(12,2) (nullable = true)
+ |-- transaction_date: date (nullable = true)
+
+Rejected transactions
++--------------+--------+-----------+--------+--------+----------+----------------+------------------+
+|transaction_id|product |category   |location|quantity|unit_price|transaction_date|issues            |
++--------------+--------+-----------+--------+--------+----------+----------------+------------------+
+|T049          |Mouse   |Accessories|NULL    |2       |650.00    |2026-02-18      |missing location  |
+|T050          |Monitor |Displays   |Delhi   |-1      |12000.00  |2026-02-19      |invalid quantity  |
+|T051          |Speaker |Audio      |Pune    |3       |NULL      |2026-02-20      |invalid unit_price|
+|T052          |Keyboard|Accessories|Delhi   |2       |1800.00   |NULL            |invalid date      |
++--------------+--------+-----------+--------+--------+----------+----------------+------------------+
+
+Valid transactions and amounts (INR)
++--------------+----------+-----------+---------+--------+----------+----------------+---------+
+|transaction_id|product   |category   |location |quantity|unit_price|transaction_date|amount   |
++--------------+----------+-----------+---------+--------+----------+----------------+---------+
+|T001          |Monitor   |Displays   |Delhi    |6       |12000.00  |2026-01-01      |72000.00 |
+|T002          |Speaker   |Audio      |Delhi    |2       |4500.00   |2026-01-02      |9000.00  |
+|T003          |Mouse     |Accessories|Pune     |1       |650.00    |2026-01-03      |650.00   |
+|T004          |Monitor   |Displays   |Pune     |4       |12000.00  |2026-01-04      |48000.00 |
+|T005          |Keyboard  |Accessories|Delhi    |1       |1800.00   |2026-01-05      |1800.00  |
+|T006          |Headphones|Audio      |Delhi    |5       |2700.00   |2026-01-06      |13500.00 |
+|T007          |Keyboard  |Accessories|Pune     |2       |1800.00   |2026-01-07      |3600.00  |
+|T008          |Projector |Displays   |Delhi    |4       |33000.00  |2026-01-08      |132000.00|
+|T009          |Speaker   |Audio      |Delhi    |2       |4500.00   |2026-01-09      |9000.00  |
+|T010          |Projector |Displays   |Bengaluru|3       |33000.00  |2026-01-10      |99000.00 |
+|T011          |Mouse     |Accessories|Delhi    |3       |650.00    |2026-01-11      |1950.00  |
+|T012          |Monitor   |Displays   |Delhi    |4       |12000.00  |2026-01-12      |48000.00 |
+|T013          |Monitor   |Displays   |Bengaluru|3       |12000.00  |2026-01-13      |36000.00 |
+|T014          |Speaker   |Audio      |Delhi    |6       |4500.00   |2026-01-14      |27000.00 |
+|T015          |Microphone|Audio      |Pune     |1       |5000.00   |2026-01-15      |5000.00  |
+|T016          |Projector |Displays   |Delhi    |5       |33000.00  |2026-01-16      |165000.00|
+|T017          |Speaker   |Audio      |Pune     |5       |4500.00   |2026-01-17      |22500.00 |
+|T018          |Webcam    |Accessories|Pune     |2       |2200.00   |2026-01-18      |4400.00  |
+|T019          |Monitor   |Displays   |Delhi    |6       |12000.00  |2026-01-19      |72000.00 |
+|T020          |Headphones|Audio      |Bengaluru|1       |2700.00   |2026-01-20      |2700.00  |
+|T021          |Headphones|Audio      |Delhi    |4       |2700.00   |2026-01-21      |10800.00 |
+|T022          |Speaker   |Audio      |Bengaluru|6       |4500.00   |2026-01-22      |27000.00 |
+|T023          |Webcam    |Accessories|Delhi    |3       |2200.00   |2026-01-23      |6600.00  |
+|T024          |Webcam    |Accessories|Delhi    |6       |2200.00   |2026-01-24      |13200.00 |
+|T025          |Speaker   |Audio      |Pune     |6       |4500.00   |2026-01-25      |27000.00 |
+|T026          |Monitor   |Displays   |Pune     |6       |12000.00  |2026-01-26      |72000.00 |
+|T027          |Mouse     |Accessories|Pune     |6       |650.00    |2026-01-27      |3900.00  |
+|T028          |Headphones|Audio      |Delhi    |4       |2700.00   |2026-01-28      |10800.00 |
+|T029          |Projector |Displays   |Bengaluru|6       |33000.00  |2026-01-29      |198000.00|
+|T030          |Headphones|Audio      |Pune     |3       |2700.00   |2026-01-30      |8100.00  |
+|T031          |Keyboard  |Accessories|Delhi    |1       |1800.00   |2026-01-31      |1800.00  |
+|T032          |Webcam    |Accessories|Bengaluru|3       |2200.00   |2026-02-01      |6600.00  |
+|T033          |Monitor   |Displays   |Delhi    |5       |12000.00  |2026-02-02      |60000.00 |
+|T034          |Webcam    |Accessories|Delhi    |6       |2200.00   |2026-02-03      |13200.00 |
+|T035          |Microphone|Audio      |Bengaluru|6       |5000.00   |2026-02-04      |30000.00 |
+|T036          |Microphone|Audio      |Delhi    |3       |5000.00   |2026-02-05      |15000.00 |
+|T037          |Mouse     |Accessories|Delhi    |6       |650.00    |2026-02-06      |3900.00  |
+|T038          |Speaker   |Audio      |Pune     |5       |4500.00   |2026-02-07      |22500.00 |
+|T039          |Projector |Displays   |Pune     |4       |33000.00  |2026-02-08      |132000.00|
+|T040          |Webcam    |Accessories|Delhi    |2       |2200.00   |2026-02-09      |4400.00  |
+|T041          |Microphone|Audio      |Delhi    |1       |5000.00   |2026-02-10      |5000.00  |
+|T042          |Monitor   |Displays   |Delhi    |6       |12000.00  |2026-02-11      |72000.00 |
+|T043          |Mouse     |Accessories|Pune     |4       |650.00    |2026-02-12      |2600.00  |
+|T044          |Monitor   |Displays   |Bengaluru|4       |12000.00  |2026-02-13      |48000.00 |
+|T045          |Microphone|Audio      |Pune     |3       |5000.00   |2026-02-14      |15000.00 |
+|T046          |Keyboard  |Accessories|Pune     |6       |1800.00   |2026-02-15      |10800.00 |
+|T047          |Monitor   |Displays   |Pune     |5       |12000.00  |2026-02-16      |60000.00 |
+|T048          |Speaker   |Audio      |Pune     |3       |4500.00   |2026-02-17      |13500.00 |
+|T053          |Microphone|Audio      |Delhi    |2       |5000.00   |2026-02-22      |10000.00 |
++--------------+----------+-----------+---------+--------+----------+----------------+---------+
+
+New jobs after defining category query: 0
+== Parsed Logical Plan ==
+'Sort ['category ASC NULLS FIRST], true
++- Aggregate [category#33], [category#33, sum(amount#153) AS revenue#212]
+   +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62, (cast(quantity#46 as decimal(10,0)) * unit_price#54) AS amount#153]
+      +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62]
+         +- Filter (issues#87 = )
+            +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62, issues#87]
+               +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62, id_count#71L, concat_ws(, , CASE WHEN (isnull(transaction_id#31) OR (transaction_id#31 = )) THEN missing transaction_id END, CASE WHEN (isnull(product#32) OR (product#32 = )) THEN missing product END, CASE WHEN (isnull(category#33) OR (category#33 = )) THEN missing category END, CASE WHEN (isnull(location#34) OR (location#34 = )) THEN missing location END, CASE WHEN (isnull(quantity#46) OR (quantity#46 <= 0)) THEN invalid quantity END, CASE WHEN (isnull(unit_price#54) OR (unit_price#54 <= cast(cast(0 as decimal(1,0)) as decimal(12,2)))) THEN invalid unit_price END, CASE WHEN isnull(transaction_date#62) THEN invalid date END, CASE WHEN (id_count#71L > cast(1 as bigint)) THEN duplicate transaction ID END) AS issues#87]
+                  +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62, id_count#71L]
+                     +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62, id_count#71L, id_count#71L]
+                        +- Window [count(1) windowspecdefinition(transaction_id#31, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS id_count#71L], [transaction_id#31]
+                           +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62]
+                              +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, try_cast(transaction_date#37 as date) AS transaction_date#62]
+                                 +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, try_cast(unit_price#36 as decimal(12,2)) AS unit_price#54, transaction_date#37]
+                                    +- Project [transaction_id#31, product#32, category#33, location#34, try_cast(quantity#35 as int) AS quantity#46, unit_price#36, transaction_date#37]
+                                       +- Project [trim(transaction_id#17, None) AS transaction_id#31, trim(product#18, None) AS product#32, trim(category#19, None) AS category#33, trim(location#20, None) AS location#34, trim(quantity#21, None) AS quantity#35, trim(unit_price#22, None) AS unit_price#36, trim(transaction_date#23, None) AS transaction_date#37]
+                                          +- Relation [transaction_id#17,product#18,category#19,location#20,quantity#21,unit_price#22,transaction_date#23] csv
+
+== Analyzed Logical Plan ==
+category: string, revenue: decimal(33,2)
+Sort [category#33 ASC NULLS FIRST], true
++- Aggregate [category#33], [category#33, sum(amount#153) AS revenue#212]
+   +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62, (cast(quantity#46 as decimal(10,0)) * unit_price#54) AS amount#153]
+      +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62]
+         +- Filter (issues#87 = )
+            +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62, issues#87]
+               +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62, id_count#71L, concat_ws(, , CASE WHEN (isnull(transaction_id#31) OR (transaction_id#31 = )) THEN missing transaction_id END, CASE WHEN (isnull(product#32) OR (product#32 = )) THEN missing product END, CASE WHEN (isnull(category#33) OR (category#33 = )) THEN missing category END, CASE WHEN (isnull(location#34) OR (location#34 = )) THEN missing location END, CASE WHEN (isnull(quantity#46) OR (quantity#46 <= 0)) THEN invalid quantity END, CASE WHEN (isnull(unit_price#54) OR (unit_price#54 <= cast(cast(0 as decimal(1,0)) as decimal(12,2)))) THEN invalid unit_price END, CASE WHEN isnull(transaction_date#62) THEN invalid date END, CASE WHEN (id_count#71L > cast(1 as bigint)) THEN duplicate transaction ID END) AS issues#87]
+                  +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62, id_count#71L]
+                     +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62, id_count#71L, id_count#71L]
+                        +- Window [count(1) windowspecdefinition(transaction_id#31, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS id_count#71L], [transaction_id#31]
+                           +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, transaction_date#62]
+                              +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, unit_price#54, try_cast(transaction_date#37 as date) AS transaction_date#62]
+                                 +- Project [transaction_id#31, product#32, category#33, location#34, quantity#46, try_cast(unit_price#36 as decimal(12,2)) AS unit_price#54, transaction_date#37]
+                                    +- Project [transaction_id#31, product#32, category#33, location#34, try_cast(quantity#35 as int) AS quantity#46, unit_price#36, transaction_date#37]
+                                       +- Project [trim(transaction_id#17, None) AS transaction_id#31, trim(product#18, None) AS product#32, trim(category#19, None) AS category#33, trim(location#20, None) AS location#34, trim(quantity#21, None) AS quantity#35, trim(unit_price#22, None) AS unit_price#36, trim(transaction_date#23, None) AS transaction_date#37]
+                                          +- Relation [transaction_id#17,product#18,category#19,location#20,quantity#21,unit_price#22,transaction_date#23] csv
+
+== Optimized Logical Plan ==
+Sort [category#33 ASC NULLS FIRST], true
++- Aggregate [category#33], [category#33, sum(amount#153) AS revenue#212]
+   +- Project [category#33, (cast(quantity#46 as decimal(10,0)) * unit_price#54) AS amount#153]
+      +- Filter (concat_ws(, , CASE WHEN (isnull(transaction_id#31) OR (transaction_id#31 = )) THEN missing transaction_id END, CASE WHEN (isnull(product#32) OR (product#32 = )) THEN missing product END, CASE WHEN (isnull(category#33) OR (category#33 = )) THEN missing category END, CASE WHEN (isnull(location#34) OR (location#34 = )) THEN missing location END, CASE WHEN (isnull(quantity#46) OR (quantity#46 <= 0)) THEN invalid quantity END, CASE WHEN (isnull(unit_price#54) OR (unit_price#54 <= 0.00)) THEN invalid unit_price END, CASE WHEN isnull(transaction_date#62) THEN invalid date END, CASE WHEN (id_count#71L > 1) THEN duplicate transaction ID END) = )
+         +- Window [count(1) windowspecdefinition(transaction_id#31, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS id_count#71L], [transaction_id#31]
+            +- Project [trim(transaction_id#17, None) AS transaction_id#31, trim(product#18, None) AS product#32, trim(category#19, None) AS category#33, trim(location#20, None) AS location#34, try_cast(trim(quantity#21, None) as int) AS quantity#46, try_cast(trim(unit_price#22, None) as decimal(12,2)) AS unit_price#54, try_cast(trim(transaction_date#23, None) as date) AS transaction_date#62]
+               +- Relation [transaction_id#17,product#18,category#19,location#20,quantity#21,unit_price#22,transaction_date#23] csv
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- Sort [category#33 ASC NULLS FIRST], true, 0
+   +- Exchange rangepartitioning(category#33 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=232]
+      +- HashAggregate(keys=[category#33], functions=[sum(amount#153)], output=[category#33, revenue#212])
+         +- Exchange hashpartitioning(category#33, 4), ENSURE_REQUIREMENTS, [plan_id=229]
+            +- HashAggregate(keys=[category#33], functions=[partial_sum(amount#153)], output=[category#33, sum#217, isEmpty#218])
+               +- Project [category#33, (cast(quantity#46 as decimal(10,0)) * unit_price#54) AS amount#153]
+                  +- Filter (concat_ws(, , CASE WHEN (isnull(transaction_id#31) OR (transaction_id#31 = )) THEN missing transaction_id END, CASE WHEN (isnull(product#32) OR (product#32 = )) THEN missing product END, CASE WHEN (isnull(category#33) OR (category#33 = )) THEN missing category END, CASE WHEN (isnull(location#34) OR (location#34 = )) THEN missing location END, CASE WHEN (isnull(quantity#46) OR (quantity#46 <= 0)) THEN invalid quantity END, CASE WHEN (isnull(unit_price#54) OR (unit_price#54 <= 0.00)) THEN invalid unit_price END, CASE WHEN isnull(transaction_date#62) THEN invalid date END, CASE WHEN (id_count#71L > 1) THEN duplicate transaction ID END) = )
+                     +- Window [count(1) windowspecdefinition(transaction_id#31, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS id_count#71L], [transaction_id#31]
+                        +- Sort [transaction_id#31 ASC NULLS FIRST], false, 0
+                           +- Exchange hashpartitioning(transaction_id#31, 4), ENSURE_REQUIREMENTS, [plan_id=222]
+                              +- Project [trim(transaction_id#17, None) AS transaction_id#31, trim(product#18, None) AS product#32, trim(category#19, None) AS category#33, trim(location#20, None) AS location#34, try_cast(trim(quantity#21, None) as int) AS quantity#46, try_cast(trim(unit_price#22, None) as decimal(12,2)) AS unit_price#54, try_cast(trim(transaction_date#23, None) as date) AS transaction_date#62]
+                                 +- FileScan csv [transaction_id#17,product#18,category#19,location#20,quantity#21,unit_price#22,transaction_date#23] Batched: false, DataFilters: [], Format: CSV, Location: InMemoryFileIndex(1 paths)[file:/workspace/scratch/7b88da96b8e7/A2/data/sales.csv], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<transaction_id:string,product:string,category:string,location:string,quantity:string,unit_...
+
+Category revenue (INR) [Row(category='Accessories', revenue=Decimal('79400.00')), Row(category='Audio', revenue=Decimal('283400.00')), Row(category='Displays', revenue=Decimal('1314000.00'))]
+New jobs after collect: 5
+Top five products by units
++---------+-----+
+|  product|units|
++---------+-----+
+|  Monitor|   49|
+|  Speaker|   35|
+|Projector|   22|
+|   Webcam|   22|
+|    Mouse|   20|
++---------+-----+
+
+Revenue by location (INR)
++---------+---------+
+| location|  revenue|
++---------+---------+
+|Bengaluru|447300.00|
+|    Delhi|777950.00|
+|     Pune|451550.00|
++---------+---------+
+
+Sales above INR 10000
++--------------+----------+-----------+---------+--------+----------+----------------+---------+
+|transaction_id|product   |category   |location |quantity|unit_price|transaction_date|amount   |
++--------------+----------+-----------+---------+--------+----------+----------------+---------+
+|T001          |Monitor   |Displays   |Delhi    |6       |12000.00  |2026-01-01      |72000.00 |
+|T004          |Monitor   |Displays   |Pune     |4       |12000.00  |2026-01-04      |48000.00 |
+|T006          |Headphones|Audio      |Delhi    |5       |2700.00   |2026-01-06      |13500.00 |
+|T008          |Projector |Displays   |Delhi    |4       |33000.00  |2026-01-08      |132000.00|
+|T010          |Projector |Displays   |Bengaluru|3       |33000.00  |2026-01-10      |99000.00 |
+|T012          |Monitor   |Displays   |Delhi    |4       |12000.00  |2026-01-12      |48000.00 |
+|T013          |Monitor   |Displays   |Bengaluru|3       |12000.00  |2026-01-13      |36000.00 |
+|T014          |Speaker   |Audio      |Delhi    |6       |4500.00   |2026-01-14      |27000.00 |
+|T016          |Projector |Displays   |Delhi    |5       |33000.00  |2026-01-16      |165000.00|
+|T017          |Speaker   |Audio      |Pune     |5       |4500.00   |2026-01-17      |22500.00 |
+|T019          |Monitor   |Displays   |Delhi    |6       |12000.00  |2026-01-19      |72000.00 |
+|T021          |Headphones|Audio      |Delhi    |4       |2700.00   |2026-01-21      |10800.00 |
+|T022          |Speaker   |Audio      |Bengaluru|6       |4500.00   |2026-01-22      |27000.00 |
+|T024          |Webcam    |Accessories|Delhi    |6       |2200.00   |2026-01-24      |13200.00 |
+|T025          |Speaker   |Audio      |Pune     |6       |4500.00   |2026-01-25      |27000.00 |
+|T026          |Monitor   |Displays   |Pune     |6       |12000.00  |2026-01-26      |72000.00 |
+|T028          |Headphones|Audio      |Delhi    |4       |2700.00   |2026-01-28      |10800.00 |
+|T029          |Projector |Displays   |Bengaluru|6       |33000.00  |2026-01-29      |198000.00|
+|T033          |Monitor   |Displays   |Delhi    |5       |12000.00  |2026-02-02      |60000.00 |
+|T034          |Webcam    |Accessories|Delhi    |6       |2200.00   |2026-02-03      |13200.00 |
+|T035          |Microphone|Audio      |Bengaluru|6       |5000.00   |2026-02-04      |30000.00 |
+|T036          |Microphone|Audio      |Delhi    |3       |5000.00   |2026-02-05      |15000.00 |
+|T038          |Speaker   |Audio      |Pune     |5       |4500.00   |2026-02-07      |22500.00 |
+|T039          |Projector |Displays   |Pune     |4       |33000.00  |2026-02-08      |132000.00|
+|T042          |Monitor   |Displays   |Delhi    |6       |12000.00  |2026-02-11      |72000.00 |
+|T044          |Monitor   |Displays   |Bengaluru|4       |12000.00  |2026-02-13      |48000.00 |
+|T045          |Microphone|Audio      |Pune     |3       |5000.00   |2026-02-14      |15000.00 |
+|T046          |Keyboard  |Accessories|Pune     |6       |1800.00   |2026-02-15      |10800.00 |
+|T047          |Monitor   |Displays   |Pune     |5       |12000.00  |2026-02-16      |60000.00 |
+|T048          |Speaker   |Audio      |Pune     |3       |4500.00   |2026-02-17      |13500.00 |
++--------------+----------+-----------+---------+--------+----------+----------------+---------+
+
+Equivalent RDD category aggregation
+[('Accessories', Decimal('79400.00')), ('Audio', Decimal('283400.00')), ('Displays', Decimal('1314000.00'))]
+Open the Spark UI at http://localhost:4052. Press Enter to finish.
